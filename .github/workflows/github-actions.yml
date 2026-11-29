@@ -5,9 +5,10 @@ on:
             - '*'
         branches:
             - '*'
+    container: cuaesd/aesd-autotest:24-assignment5-buildroot
 jobs:
     full-test:
-        container: cuaesd/aesd-autotest:assignment4-buildroot
+
         runs-on: self-hosted
         timeout-minutes: 120
         steps:
