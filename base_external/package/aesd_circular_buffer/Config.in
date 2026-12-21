@@ -1,0 +1,4 @@
+config BR2_PACKAGE_AESD_CIRCULAR_BUFFER
+	bool "aesd_circular_buffer"
+	help
+	  aesd_circular_buffer config
