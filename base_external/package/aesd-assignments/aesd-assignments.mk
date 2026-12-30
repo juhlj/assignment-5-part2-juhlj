@@ -19,7 +19,7 @@ AESD_ASSIGNMENTS_GIT_SUBMODULES = YES
 
 define AESD_ASSIGNMENTS_BUILD_CMDS
 	$(MAKE) $(TARGET_CONFIGURE_OPTS) -C $(@D)/finder-app default
-	$(MAKE) $(TARGET_CONFIGURE_OPTS) -C $(@D)/server default CHAR_DRIVER=USE_AESD_CHAR_DEVICE
+	$(MAKE) $(TARGET_CONFIGURE_OPTS) -C $(@D)/server default
 endef
 
 # TODO add your writer, finder and finder-test utilities/scripts to the installation steps below
