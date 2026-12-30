@@ -5,17 +5,21 @@
 #
 ##############################################################
 
+
 #TODO: Fill up the contents below in order to reference your assignment 3 git contents
-AESD_ASSIGNMENTS_VERSION = '4402506658c4a00673c2785bd485e9e12bde15bc'
+AESD_ASSIGNMENTS_SITE = 'git@github.com:juhlj/assignment-5-juhlj.git'
+AESD_ASSIGNMENTS_VERSION = $(shell git ls-remote $(AESD_ASSIGNMENTS_SITE) refs/heads/main | cut -f1)
+
 # Note: Be sure to reference the *ssh* repository URL here (not https) to work properly
 # with ssh keys and the automated build/test system.
 # Your site should start with git@github.com:
-AESD_ASSIGNMENTS_SITE = 'git@github.com:juhlj/assignment-5-juhlj.git'
+
 AESD_ASSIGNMENTS_SITE_METHOD = git
 AESD_ASSIGNMENTS_GIT_SUBMODULES = YES
+
 define AESD_ASSIGNMENTS_BUILD_CMDS
 	$(MAKE) $(TARGET_CONFIGURE_OPTS) -C $(@D)/finder-app default
-	$(MAKE) $(TARGET_CONFIGURE_OPTS) -C $(@D)/server default
+	$(MAKE) $(TARGET_CONFIGURE_OPTS) -C $(@D)/server default CHAR_DRIVER=USE_AESD_CHAR_DEVICE
 endef
 
 # TODO add your writer, finder and finder-test utilities/scripts to the installation steps below
